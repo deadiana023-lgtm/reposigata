@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Absensi Digital - SMK AL HUSEN PADEMAWU</title>
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy: #112240;
+      --navy-light: #1d3557;
+      --emerald-dark: #059669;
+      --emerald: #10b981;
+      --emerald-light: #d1fae5;
+      --bg-light: #f1f5f9;
+      --white: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --shadow: 0 10px 25px -5px rgba(10, 25, 47, 0.12), 0 8px 10px -6px rgba(10, 25, 47, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), 
+                  url('foto-sekolah.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER / NAVBAR */
+    .navbar {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 70%, var(--emerald-dark) 100%);
+      color: var(--white);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #000000;
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: #a7f3d0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .clock-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ecfdf5;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text-dark);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* CONTAINER */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 18px;
+      flex: 1;
+    }
+
+    /* LOGIN VIEW */
+    .login-wrapper {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .login-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .clock-badge {
+        display: none;
+      }
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, rgba(10, 25, 47, 0.85) 0%, rgba(6, 78, 59, 0.80) 100%),
+                  url('foto-sekolah.jpg') center/cover no-repeat;
+      ...
+      color: var(--white);
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--emerald);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      width: fit-content;
+    }
+
+    .hero-card h2 {
+      font-size: 28px;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .hero-card h2 span {
+      color: #34d399;
+    }
+
+    .hero-card p {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid var(--emerald);
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .login-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--bg-light);
+      padding: 6px;
+      border-radius: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .role-tab {
+      padding: 10px 6px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .role-tab.active {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 3px 8px rgba(17, 34, 64, 0.25);
+    }
+
+    /* FORMS */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text-dark);
+      background: var(--white);
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--emerald-dark);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    .form-control[readonly] {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quick-login {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .quick-login p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* CARDS & DASHBOARD */
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--bg-light);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-card.green {
+      border-left-color: var(--emerald);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    /* CAMERA / PHOTO PREVIEW */
+    .camera-box {
+      border: 2px dashed var(--emerald-dark);
+      background: #f0fdf4;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    video, .preview-img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 10px;
+      margin: 10px auto;
+      display: block;
+      border: 2px solid var(--navy);
+    }
+
+    /* TABLES */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .badge-green {
+      background: var(--emerald-light);
+      color: #065f46;
+    }
+
+    .badge-navy {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .badge-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .thumb-foto {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid var(--emerald);
+      cursor: pointer;
+    }
+
+    /* ADMIN TABS */
+    .admin-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .admin-tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 47, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy-dark);
+      color: var(--white);
+      border-left: 5px solid var(--emerald);
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 1000;
+      transform: translateY(120%);
+      transition: transform 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <img src="logo.jpeg" alt="Logo SMK Al Husen Pademawu" style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px;" />
+      </div>
+      <div class="brand-text">
+        <h1>SMK AL HUSEN PADEMAWU</h1>
+        <p>Sistem Absensi Digital Terpadu • Guru, Siswa &amp; Tamu</p>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="clock-badge" id="liveClock">Memuat waktu...</div>
+      <button id="btnLogout" class="btn btn-danger btn-sm hidden" onclick="logout()">Keluar</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. HALAMAN LOGIN ==================== -->
+    <section id="viewLogin" class="login-wrapper">
+      <div class="hero-card">
+        <div>
+          <span class="hero-badge">PORTAL PRESENSI TERINTEGRASI</span>
+          <h2 style="color: #ffffff;">Kehadiran Terpantau <span>Cepat, Akurat &amp; Profesional.</span></h2>
+          <p>
+            Platform absensi resmi untuk seluruh dewan guru, siswa-siswi, serta tamu kunjungan di lingkungan <strong>SMK Al Husen Pademawu</strong>.
+          </p>
+        </div>
+        <div class="info-box" id="schoolAnnouncement">
+          <strong>Informasi &amp; Jam Operasional:</strong><br />
+          Jam masuk standar pukul 07:00 WIB. Seluruh guru wajib menyertakan foto bukti kehadiran saat melakukan presensi.
+        </div>
+      </div>
+
+      <div class="login-card">
+        <h3 style="color: var(--navy-dark); font-size: 20px;">Masuk ke Sistem Absensi</h3>
+        <p style="color: var(--text-muted); font-size: 13.5px; margin-top: 4px;">Pilih peran akses Anda di bawah ini</p>
+
+        <div class="role-tabs">
+          <button type="button" class="role-tab active" onclick="selectLoginRole('guru', this)">Guru</button>
+          <button type="button" class="role-tab" onclick="selectLoginRole('siswa', this)">Siswa</button>
+          <button type="button" class="role-tab" onclick="selectLoginRole('tamu', this)">Tamu</button>
+          <button type="button" class="role-tab" onclick="selectLoginRole('admin', this)">Admin</button>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label id="lblUsername">Username / NIP Guru</label>
+            <input type="text" id="loginUser" class="form-control" placeholder="Masukkan username..." required />
+          </div>
+          <div class="form-group" id="groupPassword">
+            <label>Kata Sandi</label>
+            <input type="password" id="loginPass" class="form-control" placeholder="Masukkan kata sandi..." required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Masuk Sekarang</button>
+        </form>
+
+        <div class="quick-login">
+          <p>Masuk Cepat (Akun Demo Siap Pakai):</p>
+          <div class="quick-btns">
+            <button type="button" class="btn btn-navy btn-sm" onclick="quickLogin('admin')">Admin Sekolah</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="quickLogin('guru2')">Guru</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="quickLogin('siswa')">Siswa</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="quickLogin('tamu')">Tamu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PORTAL ABSENSI GURU ==================== -->
+    <section id="viewGuru" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Form Absensi Kehadiran Guru</h2>
+            <p style="font-size: 13px; color: var(--text-muted);" id="guruWelcomeText">Selamat bertugas di SMK Al Husen Pademawu</p>
+          </div>
+          <span class="badge badge-green">Akses Guru Aktif</span>
+        </div>
+
+        <form onsubmit="submitAbsenGuru(event)">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Nama Lengkap Guru</label>
+              <input type="text" id="guruNama" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>Jabatan</label>
+              <select id="guruJabatan" class="form-control" required>
+                <option value="Guru Mata Pelajaran">Guru Mata Pelajaran</option>
+                <option value="Wali Kelas">Wali Kelas</option>
+                <option value="Waka Kurikulum">Waka Kurikulum</option>
+                <option value="Waka Kesiswaan">Waka Kesiswaan</option>
+                <option value="Kepala Program Keahlian">Kepala Program Keahlian</option>
+                <option value="Kepala Sekolah">Kepala Sekolah</option>
+                <option value="Staf Tata Usaha">Staf Tata Usaha</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Guru Mata Pelajaran (Mapel)</label>
+              <select id="guruMapel" class="form-control" required></select>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Tanggal Absen</label>
+                <input type="text" id="guruTanggal" class="form-control" readonly />
+              </div>
+              <div class="form-group">
+                <label>Jam Absen</label>
+                <input type="text" id="guruJam" class="form-control" readonly />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Foto Bukti Kehadiran (Kamera / Unggah Foto)</label>
+            <div class="camera-box">
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 10px;">
+                <button type="button" class="btn btn-navy btn-sm" onclick="startCamera()">Buka Kamera</button>
+                <button type="button" id="btnCapture" class="btn btn-primary btn-sm hidden" onclick="capturePhoto()">Ambil Foto</button>
+                <label class="btn btn-outline btn-sm" style="margin: 0; cursor: pointer;">
+                  Pilih File Foto
+                  <input type="file" accept="image/*" style="display: none;" onchange="handleFileUpload(event)" />
+                </label>
+              </div>
+              <video id="cameraStream" class="hidden" autoplay playsinline></video>
+              <canvas id="photoCanvas" class="hidden"></canvas>
+              <img id="photoPreview" class="preview-img hidden" alt="Preview Foto Absensi" />
+              <p id="photoStatus" style="font-size: 12.5px; color: var(--text-muted);">Belum ada foto diambil. Silakan buka kamera atau unggah foto.</p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 15px; padding: 13px;">
+            Kirim Absensi Guru Sekarang
+          </button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Riwayat Absensi Guru Hari Ini</h3>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nama Guru</th>
+                <th>Jabatan</th>
+                <th>Mapel</th>
+                <th>Tanggal &amp; Jam</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyGuruPersonal"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PORTAL ABSENSI SISWA ==================== -->
+    <section id="viewSiswa" class="hidden">
+      <div class="card" style="max-width: 680px; margin: 0 auto 24px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Form Absensi Siswa</h2>
+            <p style="font-size: 13px; color: var(--text-muted);">SMK Al Husen Pademawu</p>
+          </div>
+          <span class="badge badge-navy">Portal Siswa</span>
+        </div>
+
+        <form onsubmit="submitAbsenSiswa(event)">
+          <div class="form-group">
+            <label>Nama Lengkap Siswa</label>
+            <input type="text" id="siswaNama" class="form-control" placeholder="Ketik nama lengkap Anda..." required />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Kelas</label>
+              <select id="siswaKelas" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label>Keterangan Kehadiran</label>
+              <select id="siswaStatus" class="form-control">
+                <option value="Hadir">Hadir</option>
+                <option value="Izin">Izin</option>
+                <option value="Sakit">Sakit</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Tanggal Absen</label>
+              <input type="text" id="siswaTanggal" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+              <label>Jam Absen</label>
+              <input type="text" id="siswaJam" class="form-control" readonly />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">Simpan Absensi Siswa</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PORTAL ABSENSI TAMU ==================== -->
+    <section id="viewTamu" class="hidden">
+      <div class="card" style="max-width: 680px; margin: 0 auto 24px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Buku Tamu Digital</h2>
+            <p style="font-size: 13px; color: var(--text-muted);">Selamat datang di SMK Al Husen Pademawu</p>
+          </div>
+          <span class="badge badge-green">Portal Tamu</span>
+        </div>
+
+        <form onsubmit="submitAbsenTamu(event)">
+          <div class="form-group">
+            <label>Nama Lengkap Tamu / Instansi</label>
+            <input type="text" id="tamuNama" class="form-control" placeholder="Contoh: Budi Santoso (Wali Murid / Dinas)" required />
+          </div>
+          <div class="form-group">
+            <label>Alasan / Keperluan Kunjungan</label>
+            <textarea id="tamuAlasan" rows="3" class="form-control" placeholder="Tuliskan keperluan kunjungan Anda..." required></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Tanggal Kunjungan</label>
+              <input type="text" id="tamuTanggal" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+              <label>Jam Kunjungan</label>
+              <input type="text" id="tamuJam" class="form-control" readonly />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">Catat Kehadiran Tamu</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DASHBOARD ADMIN KONTROL PENUH ==================== -->
+    <section id="viewAdmin" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card green">
+          <span class="stat-label">Total Absensi Guru</span>
+          <span class="stat-value" id="statGuru">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Absensi Siswa</span>
+          <span class="stat-value" id="statSiswa">0</span>
+        </div>
+        <div class="stat-card green">
+          <span class="stat-label">Total Kunjungan Tamu</span>
+          <span class="stat-value" id="statTamu">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Akun Guru Terdaftar</span>
+          <span class="stat-value" id="statAkunGuru">0</span>
+        </div>
+      </div>
+
+      <div class="admin-nav">
+        <button class="admin-tab-btn active" onclick="switchAdminTab('tabDataGuru', this)">Data Absensi Guru</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabDataSiswa', this)">Data Absensi Siswa</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabDataTamu', this)">Data Buku Tamu</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabPengaturan', this)">Pengaturan Web &amp; Akun</button>
+      </div>
+
+      <!-- TAB DATA GURU -->
+      <div id="tabDataGuru" class="card admin-panel">
+        <div class="card-header">
+          <h3 class="card-title">Rekap Keseluruhan Absensi Guru</h3>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-sm" onclick="exportCSV('guru')">Export Excel (CSV)</button>
+            <button class="btn btn-navy btn-sm" onclick="kirimWhatsApp()">Kirim Rekap WA</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Bukti Foto</th>
+                <th>Nama Guru</th>
+                <th>Jabatan</th>
+                <th>Guru Mapel</th>
+                <th>Tanggal</th>
+                <th>Jam</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTbodyGuru"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB DATA SISWA -->
+      <div id="tabDataSiswa" class="card admin-panel hidden">
+        <div class="card-header">
+          <h3 class="card-title">Rekap Keseluruhan Absensi Siswa</h3>
+          <button class="btn btn-primary btn-sm" onclick="exportCSV('siswa')">Export Excel (CSV)</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+                <th>Jam</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTbodySiswa"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB DATA TAMU -->
+      <div id="tabDataTamu" class="card admin-panel hidden">
+        <div class="card-header">
+          <h3 class="card-title">Rekap Keseluruhan Buku Tamu</h3>
+          <button class="btn btn-primary btn-sm" onclick="exportCSV('tamu')">Export Excel (CSV)</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Tamu</th>
+                <th>Alasan Kunjungan</th>
+                <th>Tanggal</th>
+                <th>Jam</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTbodyTamu"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB PENGATURAN ADMIN -->
+      <div id="tabPengaturan" class="card admin-panel hidden">
+        <div class="card-header">
+          <h3 class="card-title">Pengaturan Sistem &amp; Manajemen Akun Guru</h3>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4 style="margin-bottom: 12px; color: var(--navy);">Tambah Akun Guru Baru</h4>
+            <form onsubmit="tambahAkunGuru(event)">
+              <div class="form-group">
+                <label>Nama Lengkap Guru</label>
+                <input type="text" id="newGuruNama" class="form-control" placeholder="Contoh: Azizah,S.Pd" required />
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Username Login</label>
+                  <input type="text" id="newGuruUser" class="form-control" placeholder="Azizah" required />
+                </div>
+                <div class="form-group">
+                  <label>Password</label>
+                  <input type="text" id="newGuruPass" class="form-control" value="guru123" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ Tambah Akun Guru</button>
+            </form>
+
+            <h4 style="margin: 22px 0 10px; color: var(--navy);">Daftar Akun Guru Aktif</h4>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama Guru</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Hapus</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyAkunGuru"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="margin-bottom: 12px; color: var(--navy);">Pengaturan Pengumuman &amp; Master Data</h4>
+            <div class="form-group">
+              <label>Teks Pengumuman Halaman Depan</label>
+              <textarea id="setPengumuman" rows="3" class="form-control"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Daftar Kelas (pisahkan dengan koma)</label>
+              <input type="text" id="setDaftarKelas" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>Daftar Mata Pelajaran (pisahkan dengan koma)</label>
+              <input type="text" id="setDaftarMapel" class="form-control" />
+            </div>
+            <button type="button" class="btn btn-navy" onclick="simpanPengaturan()">Simpan Pengaturan Sekolah</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PREVIEW FOTO -->
+  <div id="photoModal" class="modal-backdrop" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 style="color: var(--navy-dark); margin-bottom: 6px;">Foto Bukti Kehadiran</h3>
+      <p id="modalDetail" style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;"></p>
+      <img id="modalImg" src="" alt="Bukti Kehadiran" style="width: 100%; border-radius: 12px; border: 2px solid var(--emerald); margin-bottom: 16px;" />
+      <button class="btn btn-navy" onclick="closeModal()">Tutup</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Berhasil!</div>
+
+  <footer>
+    &copy; 2026 Sistem Absensi Digital — <strong>SMK AL HUSEN PADEMAWU</strong>. Hak Cipta Dilindungi.
+  </footer>
+
+  <script>
+    // ==================== STATE & PENYIMPANAN LOKAL ====================
+    const STORAGE_KEY = 'smk_al_husen_absensi_v2';
+
+    const defaultData = {
+      settings: {
+        pengumuman: 'Jam masuk standar pukul 07:00 WIB. Seluruh guru wajib menyertakan foto bukti kehadiran saat melakukan presensi.',
+        kelas: ['X TKJ', 'X DPB', 'XI TKJ', 'XI DPB', 'XII TKJ', 'XII DPB'],
+        mapel: ['-', 'Pendidikan Agama Islam','Numerasi','Sejarah Indonesia','PKN/Pancasila', 'Bahasa Indonesia', 'Matematika','Desain Grafis','Koding & kecerdasan Artifisial','Kompetensi Keahlian','Informatika', 'Bahasa Inggris', 'Bahasa Madura', 'PKWU', 'PJOK']
+      },
+      accounts: {
+        admin: { user: 'admin', pass: 'admin123', name: 'Administrator SMK Al Husen' },
+        gurus: [
+          { id: 1, name: 'AZIZAH, S.Pd', user: 'AZIZAH', pass: 'azizah123' },
+
+        ]
+      },
+      absenGuru: [],
+      absenSiswa: [],
+      absenTamu: []
+    };
+
+    let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+    let currentRole = 'guru';
+    let loggedUser = null;
+    let capturedPhotoData = '';
+    let mediaStream = null;
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // ==================== JAM & TANGGAL REAL-TIME ====================
+    function updateClock() {
+      const now = new Date();
+      const tgl = now.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+      const jam = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB';
+
+      document.getElementById('liveClock').textContent = `${tgl} • ${jam}`;
+
+      ['guruTanggal', 'siswaTanggal', 'tamuTanggal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = tgl;
+      });
+      ['guruJam', 'siswaJam', 'tamuJam'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = jam;
+      });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ==================== INISIALISASI DROPDOWN & PENGUMUMAN ====================
+    function syncMasterData() {
+      document.getElementById('schoolAnnouncement').innerHTML = `<strong>Informasi &amp; Jam Operasional:</strong><br/>${db.settings.pengumuman}`;
+
+      const mapelSelect = document.getElementById('guruMapel');
+      mapelSelect.innerHTML = db.settings.mapel.map(m => `<option value="${m}">${m}</option>`).join('');
+
+      const kelasSelect = document.getElementById('siswaKelas');
+      kelasSelect.innerHTML = db.settings.kelas.map(k => `<option value="${k}">${k}</option>`).join('');
+
+      document.getElementById('setPengumuman').value = db.settings.pengumuman;
+      document.getElementById('setDaftarKelas').value = db.settings.kelas.join(', ');
+      document.getElementById('setDaftarMapel').value = db.settings.mapel.join(', ');
+    }
+    syncMasterData();
+
+    // ==================== SISTEM LOGIN ====================
+    function selectLoginRole(role, btn) {
+      currentRole = role;
+      document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const lbl = document.getElementById('lblUsername');
+      const passGroup = document.getElementById('groupPassword');
+      const passInput = document.getElementById('loginPass');
+
+      if (role === 'guru') {
+        lbl.textContent = 'Username Guru';
+        passGroup.classList.remove('hidden');
+        passInput.required = true;
+      } else if (role === 'admin') {
+        lbl.textContent = 'Username Admin';
+        passGroup.classList.remove('hidden');
+        passInput.required = true;
+      } else if (role === 'siswa') {
+        lbl.textContent = 'Nama Lengkap Siswa';
+        passGroup.classList.add('hidden');
+        passInput.required = false;
+      } else if (role === 'tamu') {
+        lbl.textContent = 'Nama Tamu';
+        passGroup.classList.add('hidden');
+        passInput.required = false;
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const userVal = document.getElementById('loginUser').value.trim();
+      const passVal = document.getElementById('loginPass').value.trim();
+
+      if (currentRole === 'admin') {
+        if (userVal === db.accounts.admin.user && passVal === db.accounts.admin.pass) {
+          enterPortal('admin', db.accounts.admin.name);
+        } else {
+          alert('Username atau Password Admin salah! (Default: admin / admin123)');
+        }
+      } else if (currentRole === 'guru') {
+        const found = db.accounts.gurus.find(g => g.user.toLowerCase() === userVal.toLowerCase() && g.pass === passVal);
+        if (found) {
+          enterPortal('guru', found.name);
+        } else {
+          alert('Username atau Password Guru tidak cocok! Coba tombol Masuk Cepat di bawah.');
+        }
+      } else if (currentRole === 'siswa') {
+        enterPortal('siswa', userVal);
+      } else if (currentRole === 'tamu') {
+        enterPortal('tamu', userVal);
+      }
+    }
+
+    function quickLogin(type) {
+      if (type === 'admin') enterPortal('admin', db.accounts.admin.name);
+      if (type === 'guru1') enterPortal('guru', db.accounts.gurus[0].name);
+      if (type === 'guru2') enterPortal('guru', db.accounts.gurus[1].name);
+      if (type === 'siswa') enterPortal('siswa', 'Muhammad Rizky');
+      if (type === 'tamu') enterPortal('tamu', 'H. Abdul Ghofur (Wali Murid)');
+    }
+
+    function enterPortal(role, name) {
+      loggedUser = { role, name };
+      document.getElementById('viewLogin').classList.add('hidden');
+      document.getElementById('btnLogout').classList.remove('hidden');
+
+      ['viewGuru', 'viewSiswa', 'viewTamu', 'viewAdmin'].forEach(v => document.getElementById(v).classList.add('hidden'));
+
+      if (role === 'guru') {
+        document.getElementById('viewGuru').classList.remove('hidden');
+        document.getElementById('guruNama').value = name;
+        document.getElementById('guruWelcomeText').textContent = `Selamat datang, ${name}`;
+        renderGuruTable();
+      } else if (role === 'siswa') {
+        document.getElementById('viewSiswa').classList.remove('hidden');
+        document.getElementById('siswaNama').value = name;
+      } else if (role === 'tamu') {
+        document.getElementById('viewTamu').classList.remove('hidden');
+        document.getElementById('tamuNama').value = name;
+      } else if (role === 'admin') {
+        document.getElementById('viewAdmin').classList.remove('hidden');
+        renderAdminDashboard();
+      }
+      showToast(`Berhasil masuk sebagai ${name}`);
+    }
+
+    function logout() {
+      stopCamera();
+      loggedUser = null;
+      document.getElementById('btnLogout').classList.add('hidden');
+      ['viewGuru', 'viewSiswa', 'viewTamu', 'viewAdmin'].forEach(v => document.getElementById(v).classList.add('hidden'));
+      document.getElementById('viewLogin').classList.remove('hidden');
+    }
+
+    // ==================== KAMERA & FOTO GURU ====================
+    async function startCamera() {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+        const video = document.getElementById('cameraStream');
+        video.srcObject = mediaStream;
+        video.classList.remove('hidden');
+        document.getElementById('btnCapture').classList.remove('hidden');
+        document.getElementById('photoPreview').classList.add('hidden');
+        document.getElementById('photoStatus').textContent = 'Kamera aktif. Klik "Ambil Foto" untuk memotret.';
+      } catch (err) {
+        alert('Kamera tidak dapat diakses di browser ini. Silakan gunakan tombol "Pilih File Foto".');
+      }
+    }
+
+    function stopCamera() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+      document.getElementById('cameraStream').classList.add('hidden');
+      document.getElementById('btnCapture').classList.add('hidden');
+    }
+
+    function capturePhoto() {
+      const video = document.getElementById('cameraStream');
+      const canvas = document.getElementById('photoCanvas');
+      canvas.width = 400;
+      canvas.height = 300;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      // Watermark sekolah & waktu
+      ctx.fillStyle = 'rgba(10, 25, 47, 0.75)';
+      ctx.fillRect(0, canvas.height - 36, canvas.width, 36);
+      ctx.fillStyle = '#34d399';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`SMK AL HUSEN PADEMAWU • ${document.getElementById('guruJam').value}`, 10, canvas.height - 14);
+
+      capturedPhotoData = canvas.toDataURL('image/jpeg', 0.8);
+      document.getElementById('photoPreview').src = capturedPhotoData;
+      document.getElementById('photoPreview').classList.remove('hidden');
+      document.getElementById('photoStatus').textContent = 'Foto bukti kehadiran siap dikirim.';
+      stopCamera();
+    }
+
+    function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        capturedPhotoData = evt.target.result;
+        document.getElementById('photoPreview').src = capturedPhotoData;
+        document.getElementById('photoPreview').classList.remove('hidden');
+        document.getElementById('photoStatus').textContent = 'File foto berhasil dipilih.';
+        stopCamera();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ==================== SUBMIT ABSENSI ====================
+    function submitAbsenGuru(e) {
+      e.preventDefault();
+      if (!capturedPhotoData) {
+        alert('Harap ambil foto atau unggah bukti kehadiran terlebih dahulu!');
+        return;
+      }
+      const record = {
+        id: Date.now(),
+        nama: document.getElementById('guruNama').value,
+        jabatan: document.getElementById('guruJabatan').value,
+        mapel: document.getElementById('guruMapel').value,
+        tanggal: document.getElementById('guruTanggal').value,
+        jam: document.getElementById('guruJam').value,
+        foto: capturedPhotoData
+      };
+      db.absenGuru.unshift(record);
+      saveDB();
+      capturedPhotoData = '';
+      document.getElementById('photoPreview').classList.add('hidden');
+      document.getElementById('photoStatus').textContent = 'Absensi terkirim! Ambil foto baru jika ingin absen lagi.';
+      renderGuruTable();
+      showToast('Absensi Guru berhasil disimpan!');
+    }
+
+    function submitAbsenSiswa(e) {
+      e.preventDefault();
+      const record = {
+        id: Date.now(),
+        nama: document.getElementById('siswaNama').value,
+        kelas: document.getElementById('siswaKelas').value,
+        status: document.getElementById('siswaStatus').value,
+        tanggal: document.getElementById('siswaTanggal').value,
+        jam: document.getElementById('siswaJam').value
+      };
+      db.absenSiswa.unshift(record);
+      saveDB();
+      showToast('Absensi Siswa berhasil dicatat!');
+    }
+
+    function submitAbsenTamu(e) {
+      e.preventDefault();
+      const record = {
+        id: Date.now(),
+        nama: document.getElementById('tamuNama').value,
+        alasan: document.getElementById('tamuAlasan').value,
+        tanggal: document.getElementById('tamuTanggal').value,
+        jam: document.getElementById('tamuJam').value
+      };
+      db.absenTamu.unshift(record);
+      saveDB();
+      document.getElementById('tamuAlasan').value = '';
+      showToast('Data kunjungan tamu berhasil dicatat!');
+    }
+
+    // ==================== RENDER TABEL & ADMIN ====================
+    function renderGuruTable() {
+      const tbody = document.getElementById('tbodyGuruPersonal');
+      if (db.absenGuru.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Belum ada data absensi guru.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = db.absenGuru.map(g => `
+        <tr>
+          <td><img src="${g.foto}" class="thumb-foto" onclick="openPhotoModal('${g.id}')" alt="Foto" /></td>
+          <td><strong>${g.nama}</strong></td>
+          <td>${g.jabatan}</td>
+          <td>${g.mapel}</td>
+          <td>${g.tanggal}<br/><small style="color:var(--emerald-dark); font-weight:700;">${g.jam}</small></td>
+          <td><span class="badge badge-green">Tercatat</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAdminDashboard() {
+      document.getElementById('statGuru').textContent = db.absenGuru.length;
+      document.getElementById('statSiswa').textContent = db.absenSiswa.length;
+      document.getElementById('statTamu').textContent = db.absenTamu.length;
+      document.getElementById('statAkunGuru').textContent = db.accounts.gurus.length;
+
+      // Tabel Guru
+      document.getElementById('adminTbodyGuru').innerHTML = db.absenGuru.length
+        ? db.absenGuru.map(g => `
+          <tr>
+            <td><img src="${g.foto}" class="thumb-foto" onclick="openPhotoModal('${g.id}')" /></td>
+            <td><strong>${g.nama}</strong></td>
+            <td>${g.jabatan}</td>
+            <td>${g.mapel}</td>
+            <td>${g.tanggal}</td>
+            <td><span class="badge badge-green">${g.jam}</span></td>
+            <td><button class="btn btn-danger btn-sm" onclick="hapusRecord('absenGuru', ${g.id})">Hapus</button></td>
+          </tr>
+        `).join('')
+        : '<tr><td colspan="7" style="text-align:center;">Belum ada data absensi guru.</td></tr>';
+
+      // Tabel Siswa
+      document.getElementById('adminTbodySiswa').innerHTML = db.absenSiswa.length
+        ? db.absenSiswa.map(s => `
+          <tr>
+            <td><strong>${s.nama}</strong></td>
+            <td><span class="badge badge-navy">${s.kelas}</span></td>
+            <td><span class="badge ${s.status === 'Hadir' ? 'badge-green' : 'badge-warn'}">${s.status}</span></td>
+            <td>${s.tanggal}</td>
+            <td>${s.jam}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="hapusRecord('absenSiswa', ${s.id})">Hapus</button></td>
+          </tr>
+        `).join('')
+        : '<tr><td colspan="6" style="text-align:center;">Belum ada data absensi siswa.</td></tr>';
+
+      // Tabel Tamu
+      document.getElementById('adminTbodyTamu').innerHTML = db.absenTamu.length
+        ? db.absenTamu.map(t => `
+          <tr>
+            <td><strong>${t.nama}</strong></td>
+            <td>${t.alasan}</td>
+            <td>${t.tanggal}</td>
+            <td>${t.jam}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="hapusRecord('absenTamu', ${t.id})">Hapus</button></td>
+          </tr>
+        `).join('')
+        : '<tr><td colspan="5" style="text-align:center;">Belum ada data kunjungan tamu.</td></tr>';
+
+      // Tabel Akun Guru
+      document.getElementById('tbodyAkunGuru').innerHTML = db.accounts.gurus.map(u => `
+        <tr>
+          <td>${u.name}</td>
+          <td><code>${u.user}</code></td>
+          <td><code>${u.pass}</code></td>
+          <td><button class="btn btn-danger btn-sm" onclick="hapusAkunGuru(${u.id})">Hapus</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function hapusRecord(collection, id) {
+      if (!confirm('Hapus data absensi ini?')) return;
+      db[collection] = db[collection].filter(item => item.id !== id);
+      saveDB();
+      renderAdminDashboard();
+      showToast('Data berhasil dihapus.');
+    }
+
+    function tambahAkunGuru(e) {
+      e.preventDefault();
+      const name = document.getElementById('newGuruNama').value.trim();
+      const user = document.getElementById('newGuruUser').value.trim();
+      const pass = document.getElementById('newGuruPass').value.trim();
+      db.accounts.gurus.push({ id: Date.now(), name, user, pass });
+      saveDB();
+      document.getElementById('newGuruNama').value = '';
+      document.getElementById('newGuruUser').value = '';
+      renderAdminDashboard();
+      showToast(`Akun guru ${name} berhasil ditambahkan!`);
+    }
+
+    function hapusAkunGuru(id) {
+      if (db.accounts.gurus.length <= 1) {
+        alert('Minimal harus tersisa 1 akun guru.');
+        return;
+      }
+      db.accounts.gurus = db.accounts.gurus.filter(g => g.id !== id);
+      saveDB();
+      renderAdminDashboard();
+      showToast('Akun guru dihapus.');
+    }
+
+    function simpanPengaturan() {
+      db.settings.pengumuman = document.getElementById('setPengumuman').value.trim();
+      db.settings.kelas = document.getElementById('setDaftarKelas').value.split(',').map(s => s.trim()).filter(Boolean);
+      db.settings.mapel = document.getElementById('setDaftarMapel').value.split(',').map(s => s.trim()).filter(Boolean);
+      saveDB();
+      syncMasterData();
+      showToast('Pengaturan sekolah berhasil disimpan!');
+    }
+
+    // ==================== MODAL FOTO, EXPORT CSV & WA ====================
+    function openPhotoModal(id) {
+      const item = db.absenGuru.find(g => String(g.id) === String(id));
+      if (!item) return;
+      document.getElementById('modalImg').src = item.foto;
+      document.getElementById('modalDetail').textContent = `${item.nama} (${item.jabatan}) • ${item.tanggal} ${item.jam}`;
+      document.getElementById('photoModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('photoModal').classList.remove('show');
+    }
+
+    function exportCSV(type) {
+      let rows = [];
+      let filename = `rekap_${type}_smk_al_husen.csv`;
+      if (type === 'guru') {
+        rows.push(['Nama Guru', 'Jabatan', 'Mapel', 'Tanggal', 'Jam']);
+        db.absenGuru.forEach(g => rows.push([g.nama, g.jabatan, g.mapel, g.tanggal, g.jam]));
+      } else if (type === 'siswa') {
+        rows.push(['Nama Siswa', 'Kelas', 'Status', 'Tanggal', 'Jam']);
+        db.absenSiswa.forEach(s => rows.push([s.nama, s.kelas, s.status, s.tanggal, s.jam]));
+      } else {
+        rows.push(['Nama Tamu', 'Alasan', 'Tanggal', 'Jam']);
+        db.absenTamu.forEach(t => rows.push([t.nama, t.alasan, t.tanggal, t.jam]));
+      }
+      const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function kirimWhatsApp() {
+      const teks = `*REKAP ABSENSI SMK AL HUSEN PADEMAWU*%0A` +
+        `• Guru Hadir: ${db.absenGuru.length}%0A` +
+        `• Siswa Tercatat: ${db.absenSiswa.length}%0A` +
+        `• Kunjungan Tamu: ${db.absenTamu.length}`;
+      window.open(`https://wa.me/?text=${teks}`, '_blank');
+    }
+  </script>
+</body>
+</html>
